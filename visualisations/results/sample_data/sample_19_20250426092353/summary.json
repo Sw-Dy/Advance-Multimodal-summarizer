@@ -1,0 +1,17 @@
+{
+  "model": "pegasus",
+  "input_type": "pdf",
+  "input_length": 660,
+  "metrics": {
+    "rouge1": 0.4214135824050579,
+    "rouge2": 0.6330012957574243,
+    "rougeL": 0.5929563319968566,
+    "bert_score": 0.6256022025587903,
+    "meteor": 0.6900961746384097,
+    "perplexity": 41.123772002651194,
+    "cosine_similarity": 0.6530201494649681,
+    "compression_ratio": 66.21367625415232,
+    "processing_time": 18.55996208871845
+  },
+  "timestamp": "2025-04-26T09:23:53.383464"
+}

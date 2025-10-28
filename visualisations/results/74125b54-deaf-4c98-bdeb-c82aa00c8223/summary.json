@@ -1,0 +1,25 @@
+{
+    "summary": "Video summary seconds video begins laptop computer sitting top table bed desk.",
+    "original_text": "Video Summary (14 seconds):\n\nThe video begins with a laptop computer sitting on top of a table  with bed with desk.",
+    "analysis": {
+        "keywords": [
+            "laptop computer sitting",
+            "14 seconds ):",
+            "video summary",
+            "video begins",
+            "top",
+            "table",
+            "desk",
+            "bed"
+        ],
+        "entities": [
+            [
+                "14 seconds",
+                "TIME"
+            ]
+        ],
+        "sentiment": 0.5,
+        "topic": "Health",
+        "readability": 50.16
+    }
+}

@@ -1,0 +1,193 @@
+{
+    "summary": "Video Summary ( 196 seconds) : Video begins A garden filled lots of fruit vegetables . table bunch. Subsequently , person cutting variety A person , a piece. Following , A basket of fruit sitting on top of a green field. A person is cutting up a doughnut on a counter. As video progresses , A person holding a piece of meat in hand . small food spoon bowl . video continues A plate of food on a table . topped bowl spoon filled top . Later , person putting something A hot dog , a pan . Towards middle , person holding knife A hand , a toy frog. Video begins A garden filled lots of fruit vegetables. Subsequently , person cutting variety A person , a piece. Afterward , A cake sitting on top of a counter next to a window. Conclusion : To conclude , A wooden floor a wooden table chairs. Frame-by-frame descriptions: A garden filled with fruit vegetables. A person is playing a toy dog. A kitchen a microwave, a cupboard, a table. A person holding a small piece of food in hand. A plate of food on a table. A person cutting up a piece of bread. A hand holding a spoon a bowl of food. A person holding a spoon a small bowl of liquid. A hot dog in a pan on a stove top. A bowl of fruit apples bananas. A person holding a spoon a bowl of fruit. A person cutting",
+    "original_text": "Video Summary (196 seconds): Video Summary (196 seconds): Introduction: The video begins with A garden filled with lots of fruit and vegetables . with table bunch Content: The video begins with A garden filled with lots of fruit and vegetables. With table bunch. Subsequently, person cutting variety with A person, a piece. Following this, A basket of fruit sitting on top of a green field. Next, we can see A person is playing with a toy dog. The scene then changes to A pink toy is in a green container. Subsequently, A kitchen with a microwave, a cupboard, and a table. Towards the middle, A person is cutting up a doughnut on a counter. As the video progresses, A person holding a piece of meat in their hand. With small food with spoon over bowl. The video continues with A plate of food on a table. With topped with bowl and spoon with filled top. Later, person putting something with A hot dog, a pan. Towards the middle, person holding knife with A hand, a toy frog. The next segment shows A person holding a spoon and a bowl of food. With small liquid with fruit. Afterward, A cake sitting on top of a counter next to a window. Then, A person holding a glass of water and a fruit. With orange juice. This is followed by A bowl of fruit with apples and bananas. To conclude, A wooden floor with a wooden table and chairs. Conclusion: To conclude, A wooden floor with a wooden table and chairs . Audio Transcription: No valid audio could be extracted from the video. Integrated Summary: The video begins with A garden filled with lots of fruit and vegetables. Subsequently, person cutting variety with A person, a piece. Afterward, A cake sitting on top of a counter next to a window.Frame-by-frame descriptions: [00:00] A garden filled with lots of fruit and vegetables . [00:02] A table with a bunch of fruit and vegetables . [00:04] A person is cutting up a variety of vegetables . [00:06] A basket of fruit sitting on top of a green field . [00:08] A person is playing with a toy dog . [00:10] A pink toy is in a green container . [00:12] [SCENE CHANGE] A kitchen with a microwave, a cupboard, and a table . [00:14] [SCENE CHANGE] A person is cutting up a doughnut on a counter . [00:16] A person holding a piece of meat in their hand . [00:18] A person holding a piece of meat in their hand . [00:20] A person holding a small piece of food in their hand . [00:22] A plate of food on a table . [00:29] [SCENE CHANGE] A person cutting up a piece of bread on a cutting board . [00:41] [SCENE CHANGE] A person is putting something in a stove . [00:53] [SCENE CHANGE] A hand holding a spoon over a bowl of food . [01:11] [SCENE CHANGE] A person is holding a knife in a kitchen . [01:21] [SCENE CHANGE] A person holding a spoon and a bowl of food . [01:33] [SCENE CHANGE] A cake sitting on top of a counter next to a window . [01:36] A person holding a spoon and a small bowl of liquid . [01:38] A person holding a glass of water and a fruit . [02:05] [SCENE CHANGE] A hot dog in a pan on a stove top . [02:10] A person holding a glass of orange juice . [02:12] A person holding a spoon and a bowl of fruit . [02:14] [SCENE CHANGE] A bowl of fruit with apples and bananas . [02:16] [SCENE CHANGE] A person holding a spoon and a bowl of fruit . [02:41] [SCENE CHANGE] A wooden floor with a wooden table and chairs . [02:45] [SCENE CHANGE] A hand holding a toy frog in a kitchen . [03:08] [SCENE CHANGE] A person cutting up a sandwich on a cutting board . [03:10] A person cutting up a sandwich on a cutting board . [03:12] A person cutting up a sandwich on a cutting board . [03:14] [SCENE CHANGE] A table topped with a bowl of food and a spoon . [03:16] A bowl filled with food on top of a table . Audio content: No valid audio could be extracted from the video. ",
+    "analysis": {
+        "keywords": [
+            "196 seconds ): video summary",
+            "196 seconds ): introduction",
+            "valid audio could",
+            "valid audio could",
+            "next segment shows",
+            "person putting something",
+            "person cutting variety",
+            "person cutting variety",
+            "table bunch content",
+            "person holding knife"
+        ],
+        "entities": [
+            [
+                "196 seconds",
+                "TIME"
+            ],
+            [
+                "Video Summary",
+                "ORG"
+            ],
+            [
+                "196 seconds",
+                "TIME"
+            ],
+            [
+                "Content",
+                "ORG"
+            ],
+            [
+                "00:08",
+                "CARDINAL"
+            ],
+            [
+                "00:12",
+                "CARDINAL"
+            ],
+            [
+                "00:22",
+                "CARDINAL"
+            ],
+            [
+                "00:29",
+                "CARDINAL"
+            ],
+            [
+                "01:36",
+                "CARDINAL"
+            ],
+            [
+                "01:38",
+                "CARDINAL"
+            ],
+            [
+                "02:10",
+                "CARDINAL"
+            ],
+            [
+                "03:10",
+                "CARDINAL"
+            ]
+        ],
+        "sentiment": -0.06293103448275861,
+        "topic": "Finance",
+        "readability": 76.72
+    },
+    "flashcards": [
+        {
+            "question": "When did the events related to 196 seconds occur?",
+            "answer": "Video Summary (196 seconds): The video begins with A garden filled with lots of fruit and vegetables ."
+        },
+        {
+            "question": "Subsequently, we can see A person cutting _____ with A person, a piece of meat .",
+            "answer": "variety"
+        },
+        {
+            "question": "The video continues with A _____ of food on a table .",
+            "answer": "plate"
+        },
+        {
+            "question": "The video begins with A garden _____ with lots of fruit and vegetables .",
+            "answer": "filled"
+        },
+        {
+            "question": "Afterward, A cake sitting on top of a _____ next to a window .",
+            "answer": "counter"
+        },
+        {
+            "question": "This is followed by A bowl of fruit with _____ and bananas .",
+            "answer": "apples"
+        },
+        {
+            "question": "A pink toy is in a green _____ .",
+            "answer": "container"
+        },
+        {
+            "question": "A person is cutting up a _____ on a counter .",
+            "answer": "doughnut"
+        },
+        {
+            "question": "What is 00:12?",
+            "answer": "[00:12] [SCENE CHANGE] A kitchen with a microwave, a cupboard, and a table ."
+        },
+        {
+            "question": "[01:21] A person holding a _____ and a small bowl of food in a kitchen .",
+            "answer": "spoon"
+        }
+    ],
+    "storyboard": [
+        {
+            "scene_number": 1,
+            "caption": "with table bunch Content: The video begins with A ...",
+            "time_range": "00:10 - 00:20",
+            "visual_description": "A bright, positive, uplifting scene featuring Content. The image should convey the essence of: 'with table bunch Content: The video begins with A garden filled with lots of fruit and vegetables.' Use appropriate visual elements to represent the key ideas."
+        },
+        {
+            "scene_number": 2,
+            "caption": "Next, we can see A person is playing with a toy do...",
+            "time_range": "00:50 - 01:01",
+            "visual_description": "A neutral, balanced, informative scene illustrating the concept. The image should convey the essence of: 'Next, we can see A person is playing with a toy dog.' Use appropriate visual elements to represent the key ideas."
+        },
+        {
+            "scene_number": 3,
+            "caption": "To conclude, A wooden floor with a wooden table an...",
+            "time_range": "03:33 - 03:43",
+            "visual_description": "A neutral, balanced, informative scene illustrating the concept. The image should convey the essence of: 'To conclude, A wooden floor with a wooden table and chairs.' Use appropriate visual elements to represent the key ideas."
+        },
+        {
+            "scene_number": 4,
+            "caption": "[00:16] A person holding a piece of meat in their ...",
+            "time_range": "05:45 - 05:55",
+            "visual_description": "A neutral, balanced, informative scene illustrating the concept. The image should convey the essence of: '[00:16] A person holding a piece of meat in their hand .' Use appropriate visual elements to represent the key ideas."
+        },
+        {
+            "scene_number": 5,
+            "caption": "[01:21] [SCENE CHANGE] A person holding a spoon an...",
+            "time_range": "07:07 - 07:17",
+            "visual_description": "A neutral, balanced, informative scene illustrating the concept. The image should convey the essence of: '[01:21] [SCENE CHANGE] A person holding a spoon and a bowl of food .' Use appropriate visual elements to represent the key ideas."
+        },
+        {
+            "scene_number": 6,
+            "caption": "[03:08] [SCENE CHANGE] A person cutting up a sandw...",
+            "time_range": "08:58 - 09:09",
+            "visual_description": "A dark, somber, serious scene illustrating the concept. The image should convey the essence of: '[03:08] [SCENE CHANGE] A person cutting up a sandwich on a cutting board .' Use appropriate visual elements to represent the key ideas."
+        }
+    ],
+    "highlights": [
+        {
+            "start_timestamp": "00:00",
+            "end_timestamp": "00:10",
+            "speaker": "Speaker",
+            "caption": "Video Summary (196 seconds): Video Summary (196 seconds): Introduction: The video begins with A garden filled with lots of fruit and vegetables .",
+            "reason": "High positive emotional tone",
+            "energy_score": 10
+        },
+        {
+            "start_timestamp": "04:44",
+            "end_timestamp": "04:54",
+            "speaker": "Speaker",
+            "caption": "[00:04] A person is cutting up a variety of vegetables .",
+            "reason": "High negative emotional tone",
+            "energy_score": 10
+        },
+        {
+            "start_timestamp": "05:35",
+            "end_timestamp": "05:45",
+            "speaker": "Speaker",
+            "caption": "[00:14] [SCENE CHANGE] A person is cutting up a doughnut on a counter .",
+            "reason": "High negative emotional tone",
+            "energy_score": 10
+        },
+        {
+            "start_timestamp": "06:26",
+            "end_timestamp": "06:36",
+            "speaker": "Speaker",
+            "caption": "[00:29] [SCENE CHANGE] A person cutting up a piece of bread on a cutting board .",
+            "reason": "High negative emotional tone",
+            "energy_score": 10
+        },
+        {
+            "start_timestamp": "09:09",
+            "end_timestamp": "09:19",
+            "speaker": "Speaker",
+            "caption": "[03:10] A person cutting up a sandwich on a cutting board .",
+            "reason": "High negative emotional tone",
+            "energy_score": 10
+        }
+    ]
+}

@@ -1,0 +1,151 @@
+digraph CarbonEmissionsTracking {
+    // Graph settings
+    graph [rankdir=TB, fontname="Arial", splines=ortho, nodesep=0.8, ranksep=0.8];
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, fillcolor="#E0E0E0", color="#333333", margin="0.2,0.1"];
+    edge [fontname="Arial", fontsize=10, color="#555555"];
+
+    // Title
+    title [label="Carbon Emissions Tracking System\nFor Text Summarization Pipeline", shape=none, fontsize=18, fontcolor="#333333", margin="0.5,0.5"];
+
+    // Input nodes
+    subgraph cluster_input {
+        label="Input Factors";
+        style=filled;
+        color="#DDDDDD";
+        fontsize=14;
+        
+        input [label="Carbon Tracking Inputs", fillcolor="#B3E5FC"];
+        model_type [label="Model Type", fillcolor="#B3E5FC"];
+        input_length [label="Input Length", fillcolor="#B3E5FC"];
+        device_info [label="Device Information", fillcolor="#B3E5FC"];
+        operation_type [label="Operation Type", fillcolor="#B3E5FC"];
+        duration [label="Operation Duration", fillcolor="#B3E5FC"];
+        
+        input -> model_type;
+        input -> input_length;
+        input -> device_info;
+        input -> operation_type;
+        input -> duration;
+    }
+
+    // Calculation nodes
+    subgraph cluster_calculation {
+        label="Emissions Calculation";
+        style=filled;
+        color="#DDDDDD";
+        fontsize=14;
+        
+        calculation [label="Emissions Calculation", fillcolor="#C8E6C9"];
+        model_energy [label="Model Energy\nConsumption", fillcolor="#C8E6C9"];
+        operation_energy [label="Operation Energy\nConsumption", fillcolor="#C8E6C9"];
+        energy_to_carbon [label="Energy to Carbon\nConversion", fillcolor="#C8E6C9"];
+        total_calculation [label="Total Emissions\nCalculation", fillcolor="#C8E6C9"];
+        
+        calculation -> model_energy;
+        calculation -> operation_energy;
+        model_energy -> energy_to_carbon;
+        operation_energy -> energy_to_carbon;
+        energy_to_carbon -> total_calculation;
+    }
+
+    // Novel features
+    subgraph cluster_novel {
+        label="Novel Features";
+        style=filled;
+        color="#FFE0B2";
+        fontsize=14;
+        
+        real_time_tracking [label="Real-Time\nEmissions Tracking", fillcolor="#FFCCBC"];
+        model_comparison [label="Model Emissions\nComparison", fillcolor="#FFCCBC"];
+        operation_comparison [label="Operation Emissions\nComparison", fillcolor="#FFCCBC"];
+        workflow_analysis [label="Workflow Emissions\nAnalysis", fillcolor="#FFCCBC"];
+        annual_projection [label="Annual Emissions\nProjection", fillcolor="#FFCCBC"];
+        
+        real_time_tracking -> model_comparison;
+        real_time_tracking -> operation_comparison;
+        model_comparison -> workflow_analysis;
+        operation_comparison -> workflow_analysis;
+        workflow_analysis -> annual_projection;
+    }
+
+    // Visualization nodes
+    subgraph cluster_visualization {
+        label="Emissions Visualization";
+        style=filled;
+        color="#DDDDDD";
+        fontsize=14;
+        
+        visualization [label="Visualization Methods", fillcolor="#D1C4E9"];
+        line_charts [label="Line Charts", fillcolor="#D1C4E9"];
+        bar_charts [label="Bar Charts", fillcolor="#D1C4E9"];
+        pie_charts [label="Pie Charts", fillcolor="#D1C4E9"];
+        comparison_dashboard [label="Comparison\nDashboard", fillcolor="#D1C4E9"];
+        
+        visualization -> line_charts;
+        visualization -> bar_charts;
+        visualization -> pie_charts;
+        visualization -> comparison_dashboard;
+    }
+
+    // Environmental impact metrics
+    subgraph cluster_metrics {
+        label="Environmental Impact Metrics";
+        style=filled;
+        color="#DDDDDD";
+        fontsize=14;
+        
+        metrics [label="Impact Metrics", fillcolor="#FFECB3"];
+        co2_emissions [label="CO2 Emissions (g)", fillcolor="#FFECB3"];
+        energy_consumption [label="Energy\nConsumption (Wh)", fillcolor="#FFECB3"];
+        trees_required [label="Trees Required\nfor Offset", fillcolor="#FFECB3"];
+        car_travel [label="Car Travel\nEquivalent (km)", fillcolor="#FFECB3"];
+        
+        metrics -> co2_emissions;
+        metrics -> energy_consumption;
+        metrics -> trees_required;
+        metrics -> car_travel;
+    }
+
+    // Output formats
+    subgraph cluster_output {
+        label="Output Processing";
+        style=filled;
+        color="#DDDDDD";
+        fontsize=14;
+        
+        output [label="Emissions Reports", fillcolor="#FFCDD2"];
+        png_output [label="PNG", fillcolor="#FFCDD2"];
+        svg_output [label="SVG", fillcolor="#FFCDD2"];
+        csv_output [label="CSV", fillcolor="#FFCDD2"];
+        json_output [label="JSON", fillcolor="#FFCDD2"];
+        
+        output -> png_output;
+        output -> svg_output;
+        output -> csv_output;
+        output -> json_output;
+    }
+
+    // Connect the main pipeline
+    model_type -> model_energy;
+    input_length -> model_energy;
+    device_info -> model_energy;
+    operation_type -> operation_energy;
+    duration -> operation_energy;
+    
+    total_calculation -> real_time_tracking;
+    real_time_tracking -> visualization;
+    annual_projection -> metrics;
+    visualization -> output;
+    metrics -> output;
+    
+    // Legend
+    subgraph cluster_legend {
+        label="Legend";
+        style=filled;
+        color="#EEEEEE";
+        fontsize=12;
+        
+        standard [label="Standard Feature", fillcolor="#E0E0E0"];
+        novel [label="Novel Enhancement", fillcolor="#FFCCBC"];
+    }
+}

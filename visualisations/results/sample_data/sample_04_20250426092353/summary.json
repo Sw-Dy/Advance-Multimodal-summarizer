@@ -1,0 +1,17 @@
+{
+  "model": "distilbart",
+  "input_type": "image",
+  "input_length": 806,
+  "metrics": {
+    "rouge1": 0.7410765070187815,
+    "rouge2": 0.2773207015199828,
+    "rougeL": 0.5301264494725625,
+    "bert_score": 0.8512272291958503,
+    "meteor": 0.4222512458152921,
+    "perplexity": 91.67133379017028,
+    "cosine_similarity": 0.6777109656343536,
+    "compression_ratio": 71.29240107725784,
+    "processing_time": 7.832883105227694
+  },
+  "timestamp": "2025-04-26T09:23:53.371500"
+}

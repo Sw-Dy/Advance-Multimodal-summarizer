@@ -1,0 +1,17 @@
+{
+  "model": "pegasus",
+  "input_type": "image",
+  "input_length": 4016,
+  "metrics": {
+    "rouge1": 0.5705547443926723,
+    "rouge2": 0.6524920886852055,
+    "rougeL": 0.7497158624156217,
+    "bert_score": 0.7699849028807515,
+    "meteor": 0.636871625646062,
+    "perplexity": 93.7036900810069,
+    "cosine_similarity": 0.5045045574520468,
+    "compression_ratio": 71.81719462940451,
+    "processing_time": 13.04759064676754
+  },
+  "timestamp": "2025-04-26T09:22:44.452182"
+}

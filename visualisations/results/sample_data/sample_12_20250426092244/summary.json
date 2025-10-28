@@ -1,0 +1,17 @@
+{
+  "model": "t5-small",
+  "input_type": "image",
+  "input_length": 892,
+  "metrics": {
+    "rouge1": 0.48697459450251196,
+    "rouge2": 0.519527350609055,
+    "rougeL": 0.4827882875589071,
+    "bert_score": 0.77688974779008,
+    "meteor": 0.7155911046487964,
+    "perplexity": 88.16316919423772,
+    "cosine_similarity": 0.6792000051198772,
+    "compression_ratio": 87.83409884237149,
+    "processing_time": 22.91738726706019
+  },
+  "timestamp": "2025-04-26T09:22:44.453182"
+}

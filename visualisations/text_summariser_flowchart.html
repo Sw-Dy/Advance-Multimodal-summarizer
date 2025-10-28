@@ -1,0 +1,372 @@
+
+<\!DOCTYPE html>
+<html>
+<head>
+    <title>Text Summariser Flowchart</title>
+    <script src="https://cdn.jsdelivr.net/npm/viz.js@2.1.2/viz.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/viz.js@2.1.2/full.render.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        #graph { max-width: 100%; overflow: auto; border: 1px solid #ccc; padding: 10px; }
+        h1 { color: #333; }
+        .instructions { margin-bottom: 20px; padding: 10px; background-color: #f0f0f0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Text Summariser System - Semantic Flowchart</h1>
+    <div class="instructions">
+        <p>This is a flowchart visualization of the Text Summariser system architecture.</p>
+        <p>If the diagram doesn't appear below, you can copy the DOT code and paste it into an online Graphviz tool like 
+        <a href="https://dreampuf.github.io/GraphvizOnline/" target="_blank">GraphvizOnline</a>.</p>
+    </div>
+    <div id="graph"></div>
+
+    <script>
+        const dot = `
+digraph TextSummariser {
+    rankdir=TB;  // Top to bottom layout
+    node [shape=box, style=filled, fontname="Arial"];
+    edge [fontname="Arial", fontsize=10];
+    
+    // Define node styles
+    node [shape=box, style=filled, color=black, fontcolor=black];
+    
+    // Main process flow
+    Input [label="Input", fillcolor="#D6EAF8"];
+    Preprocessing [label="Preprocessing", fillcolor="#D5F5E3"];
+    Chunking [label="Text Chunking", fillcolor="#D5F5E3"];
+    ModelSelection [label="Model Selection", fillcolor="#FADBD8"];
+    Summarization [label="Summarization", fillcolor="#FADBD8"];
+    PostProcessing [label="Post-Processing", fillcolor="#D5F5E3"];
+    Analysis [label="Analysis", fillcolor="#FCF3CF"];
+    Evaluation [label="Evaluation", fillcolor="#FCF3CF"];
+    Output [label="Output", fillcolor="#D6EAF8"];
+    
+    // Main flow connections
+    Input -> Preprocessing [label="Raw Text"];
+    Preprocessing -> Chunking [label="Processed Text"];
+    Chunking -> ModelSelection [label="Text Chunks"];
+    ModelSelection -> Summarization [label="Selected Model"];
+    Summarization -> PostProcessing [label="Raw Summary"];
+    PostProcessing -> Analysis [label="Refined Summary"];
+    Analysis -> Evaluation [label="Analyzed Text"];
+    Evaluation -> Output [label="Final Summary"];
+    
+    // Input types subgraph
+    subgraph cluster_input {
+        label="Input Types";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#D6EAF8"];
+        
+        TextInput [label="Text Input"];
+        PDFInput [label="PDF Input"];
+        ImageInput [label="Image Input"];
+        AudioInput [label="Audio Input"];
+        VideoInput [label="Video Input"];
+        
+        // Connect input types to main Input node
+        TextInput -> Input;
+        PDFInput -> Input;
+        ImageInput -> Input;
+        AudioInput -> Input;
+        VideoInput -> Input;
+    }
+    
+    // Preprocessing subgraph
+    subgraph cluster_preprocessing {
+        label="Preprocessing Steps";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#D5F5E3"];
+        
+        LanguageDetection [label="Language Detection"];
+        Translation [label="Translation (if needed)"];
+        TextCleaning [label="Text Cleaning"];
+        Tokenization [label="Tokenization"];
+        
+        // Connect preprocessing steps
+        LanguageDetection -> Translation;
+        Translation -> TextCleaning;
+        TextCleaning -> Tokenization;
+        
+        // Connect to main Preprocessing node
+        Preprocessing -> LanguageDetection [dir=back];
+        Tokenization -> Chunking;
+    }
+    
+    // Model selection subgraph
+    subgraph cluster_models {
+        label="Available Models";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#FADBD8"];
+        
+        T5Small [label="T5-Small"];
+        BartLarge [label="BART-Large-CNN"];
+        DistilBART [label="DistilBART"];
+        Pegasus [label="Pegasus-XSum"];
+        T53B [label="T5-3B"];
+        
+        // Connect models to model selection
+        ModelSelection -> T5Small [dir=back];
+        ModelSelection -> BartLarge [dir=back];
+        ModelSelection -> DistilBART [dir=back];
+        ModelSelection -> Pegasus [dir=back];
+        ModelSelection -> T53B [dir=back];
+    }
+    
+    // Analysis features subgraph
+    subgraph cluster_analysis {
+        label="Analysis Features";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#FCF3CF"];
+        
+        KeywordExtraction [label="Keyword Extraction"];
+        EntityRecognition [label="Entity Recognition"];
+        SentimentAnalysis [label="Sentiment Analysis"];
+        BiasDetection [label="Bias Detection"];
+        TopicClassification [label="Topic Classification"];
+        
+        // Connect analysis features to main Analysis node
+        Analysis -> KeywordExtraction [dir=back];
+        Analysis -> EntityRecognition [dir=back];
+        Analysis -> SentimentAnalysis [dir=back];
+        Analysis -> BiasDetection [dir=back];
+        Analysis -> TopicClassification [dir=back];
+    }
+    
+    // Evaluation metrics subgraph
+    subgraph cluster_evaluation {
+        label="Evaluation Metrics";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#FCF3CF"];
+        
+        CompressionRatio [label="Compression Ratio"];
+        ROUGEScores [label="ROUGE Scores"];
+        SemanticSimilarity [label="Semantic Similarity"];
+        ReadabilityScore [label="Readability Score"];
+        
+        // Connect evaluation metrics to main Evaluation node
+        Evaluation -> CompressionRatio [dir=back];
+        Evaluation -> ROUGEScores [dir=back];
+        Evaluation -> SemanticSimilarity [dir=back];
+        Evaluation -> ReadabilityScore [dir=back];
+    }
+    
+    // Output formats subgraph
+    subgraph cluster_output {
+        label="Output Formats";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#D6EAF8"];
+        
+        TextFile [label="Text File"];
+        JSONFile [label="JSON File"];
+        PDFFile [label="PDF File"];
+        DOCXFile [label="DOCX File"];
+        WebDisplay [label="Web Display"];
+        
+        // Connect output formats to main Output node
+        Output -> TextFile;
+        Output -> JSONFile;
+        Output -> PDFFile;
+        Output -> DOCXFile;
+        Output -> WebDisplay;
+    }
+    
+    // Question answering path (alternative flow)
+    QA [label="Question Answering", fillcolor="#E8DAEF"];
+    Chunking -> QA [label="Text Chunks", style=dashed];
+    QA -> Output [label="Answers", style=dashed];
+    
+    // Label the diagram
+    labelloc="t";
+    label="Text Summariser System - Semantic Flowchart";
+    fontsize=20;
+}
+`;
+        const viz = new Viz();
+        
+        viz.renderSVGElement(dot)
+            .then(element => {
+                document.getElementById('graph').appendChild(element);
+            })
+            .catch(error => {
+                document.getElementById('graph').innerHTML = 
+                    '<p>Error rendering the graph. Please use the DOT code with an online Graphviz tool.</p><pre>' + 
+                    error + '</pre>';
+            });
+    </script>
+    
+    <h2>DOT Code:</h2>
+    <pre style="background-color: #f5f5f5; padding: 10px; overflow: auto; max-height: 300px;">
+digraph TextSummariser {
+    rankdir=TB;  // Top to bottom layout
+    node [shape=box, style=filled, fontname="Arial"];
+    edge [fontname="Arial", fontsize=10];
+    
+    // Define node styles
+    node [shape=box, style=filled, color=black, fontcolor=black];
+    
+    // Main process flow
+    Input [label="Input", fillcolor="#D6EAF8"];
+    Preprocessing [label="Preprocessing", fillcolor="#D5F5E3"];
+    Chunking [label="Text Chunking", fillcolor="#D5F5E3"];
+    ModelSelection [label="Model Selection", fillcolor="#FADBD8"];
+    Summarization [label="Summarization", fillcolor="#FADBD8"];
+    PostProcessing [label="Post-Processing", fillcolor="#D5F5E3"];
+    Analysis [label="Analysis", fillcolor="#FCF3CF"];
+    Evaluation [label="Evaluation", fillcolor="#FCF3CF"];
+    Output [label="Output", fillcolor="#D6EAF8"];
+    
+    // Main flow connections
+    Input -> Preprocessing [label="Raw Text"];
+    Preprocessing -> Chunking [label="Processed Text"];
+    Chunking -> ModelSelection [label="Text Chunks"];
+    ModelSelection -> Summarization [label="Selected Model"];
+    Summarization -> PostProcessing [label="Raw Summary"];
+    PostProcessing -> Analysis [label="Refined Summary"];
+    Analysis -> Evaluation [label="Analyzed Text"];
+    Evaluation -> Output [label="Final Summary"];
+    
+    // Input types subgraph
+    subgraph cluster_input {
+        label="Input Types";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#D6EAF8"];
+        
+        TextInput [label="Text Input"];
+        PDFInput [label="PDF Input"];
+        ImageInput [label="Image Input"];
+        AudioInput [label="Audio Input"];
+        VideoInput [label="Video Input"];
+        
+        // Connect input types to main Input node
+        TextInput -> Input;
+        PDFInput -> Input;
+        ImageInput -> Input;
+        AudioInput -> Input;
+        VideoInput -> Input;
+    }
+    
+    // Preprocessing subgraph
+    subgraph cluster_preprocessing {
+        label="Preprocessing Steps";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#D5F5E3"];
+        
+        LanguageDetection [label="Language Detection"];
+        Translation [label="Translation (if needed)"];
+        TextCleaning [label="Text Cleaning"];
+        Tokenization [label="Tokenization"];
+        
+        // Connect preprocessing steps
+        LanguageDetection -> Translation;
+        Translation -> TextCleaning;
+        TextCleaning -> Tokenization;
+        
+        // Connect to main Preprocessing node
+        Preprocessing -> LanguageDetection [dir=back];
+        Tokenization -> Chunking;
+    }
+    
+    // Model selection subgraph
+    subgraph cluster_models {
+        label="Available Models";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#FADBD8"];
+        
+        T5Small [label="T5-Small"];
+        BartLarge [label="BART-Large-CNN"];
+        DistilBART [label="DistilBART"];
+        Pegasus [label="Pegasus-XSum"];
+        T53B [label="T5-3B"];
+        
+        // Connect models to model selection
+        ModelSelection -> T5Small [dir=back];
+        ModelSelection -> BartLarge [dir=back];
+        ModelSelection -> DistilBART [dir=back];
+        ModelSelection -> Pegasus [dir=back];
+        ModelSelection -> T53B [dir=back];
+    }
+    
+    // Analysis features subgraph
+    subgraph cluster_analysis {
+        label="Analysis Features";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#FCF3CF"];
+        
+        KeywordExtraction [label="Keyword Extraction"];
+        EntityRecognition [label="Entity Recognition"];
+        SentimentAnalysis [label="Sentiment Analysis"];
+        BiasDetection [label="Bias Detection"];
+        TopicClassification [label="Topic Classification"];
+        
+        // Connect analysis features to main Analysis node
+        Analysis -> KeywordExtraction [dir=back];
+        Analysis -> EntityRecognition [dir=back];
+        Analysis -> SentimentAnalysis [dir=back];
+        Analysis -> BiasDetection [dir=back];
+        Analysis -> TopicClassification [dir=back];
+    }
+    
+    // Evaluation metrics subgraph
+    subgraph cluster_evaluation {
+        label="Evaluation Metrics";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#FCF3CF"];
+        
+        CompressionRatio [label="Compression Ratio"];
+        ROUGEScores [label="ROUGE Scores"];
+        SemanticSimilarity [label="Semantic Similarity"];
+        ReadabilityScore [label="Readability Score"];
+        
+        // Connect evaluation metrics to main Evaluation node
+        Evaluation -> CompressionRatio [dir=back];
+        Evaluation -> ROUGEScores [dir=back];
+        Evaluation -> SemanticSimilarity [dir=back];
+        Evaluation -> ReadabilityScore [dir=back];
+    }
+    
+    // Output formats subgraph
+    subgraph cluster_output {
+        label="Output Formats";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#D6EAF8"];
+        
+        TextFile [label="Text File"];
+        JSONFile [label="JSON File"];
+        PDFFile [label="PDF File"];
+        DOCXFile [label="DOCX File"];
+        WebDisplay [label="Web Display"];
+        
+        // Connect output formats to main Output node
+        Output -> TextFile;
+        Output -> JSONFile;
+        Output -> PDFFile;
+        Output -> DOCXFile;
+        Output -> WebDisplay;
+    }
+    
+    // Question answering path (alternative flow)
+    QA [label="Question Answering", fillcolor="#E8DAEF"];
+    Chunking -> QA [label="Text Chunks", style=dashed];
+    QA -> Output [label="Answers", style=dashed];
+    
+    // Label the diagram
+    labelloc="t";
+    label="Text Summariser System - Semantic Flowchart";
+    fontsize=20;
+}
+</pre>
+</body>
+</html>

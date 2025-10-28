@@ -1,0 +1,17 @@
+{
+  "model": "distilbart",
+  "input_type": "pdf",
+  "input_length": 2990,
+  "metrics": {
+    "rouge1": 0.7373549759055744,
+    "rouge2": 0.4717891499498874,
+    "rougeL": 0.7055387947947251,
+    "bert_score": 0.7380347006099962,
+    "meteor": 0.41236282005194225,
+    "perplexity": 22.444262357159186,
+    "cosine_similarity": 0.9367875635578874,
+    "compression_ratio": 63.14521615284781,
+    "processing_time": 26.22796292159733
+  },
+  "timestamp": "2025-04-26T09:23:53.370515"
+}

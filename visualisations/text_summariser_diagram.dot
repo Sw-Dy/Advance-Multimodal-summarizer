@@ -1,0 +1,93 @@
+
+digraph TextSummariser {
+    rankdir=TB;
+    node [shape=box, style=filled, fontname="Arial"];
+    
+    # Main components
+    User [fillcolor="#f0f0f0", label="User"];
+    WebInterface [fillcolor="#fcf", label="Web Interface"];
+    InputProcessing [fillcolor="#bbf", label="Input Processing"];
+    CoreFunctions [fillcolor="#f9f", label="Core Functions"];
+    AnalysisFeatures [fillcolor="#f9f", label="Analysis Features"];
+    EvaluationMetrics [fillcolor="#f9f", label="Evaluation Metrics"];
+    OutputHandling [fillcolor="#bfb", label="Output Handling"];
+    Visualization [fillcolor="#bfb", label="Visualization"];
+    
+    # Models
+    subgraph cluster_models {
+        label="Summarization Models";
+        style=filled;
+        fillcolor="#fbb";
+        T5Small [label="T5-Small"];
+        BartLarge [label="BART-Large-CNN"];
+        DistilBART [label="DistilBART"];
+        Pegasus [label="Pegasus-XSum"];
+        T53B [label="T5-3B"];
+    }
+    
+    # Input types
+    TextInput [fillcolor="#bbf", label="Text Input"];
+    PDFInput [fillcolor="#bbf", label="PDF Input"];
+    ImageInput [fillcolor="#bbf", label="Image Input"];
+    AudioInput [fillcolor="#bbf", label="Audio Input"];
+    VideoInput [fillcolor="#bbf", label="Video Input"];
+    
+    # Core functions
+    PreprocessText [fillcolor="#f9f", label="preprocess_text()"];
+    ChunkText [fillcolor="#f9f", label="chunk_text()"];
+    SummarizeText [fillcolor="#f9f", label="summarize_text()"];
+    AnswerQuestion [fillcolor="#f9f", label="answer_question()"];
+    
+    # Output formats
+    TextFile [fillcolor="#bfb", label="Text File"];
+    JSONFile [fillcolor="#bfb", label="JSON File"];
+    PDFFile [fillcolor="#bfb", label="PDF File"];
+    DocxFile [fillcolor="#bfb", label="DOCX File"];
+    
+    # Main flow
+    User -> WebInterface;
+    WebInterface -> InputProcessing;
+    InputProcessing -> CoreFunctions;
+    CoreFunctions -> AnalysisFeatures;
+    CoreFunctions -> EvaluationMetrics;
+    CoreFunctions -> OutputHandling;
+    OutputHandling -> Visualization;
+    OutputHandling -> WebInterface [constraint=false];
+    
+    # Input processing
+    TextInput -> PreprocessText;
+    PDFInput -> InputProcessing;
+    ImageInput -> InputProcessing;
+    AudioInput -> InputProcessing;
+    VideoInput -> InputProcessing;
+    
+    # Core functions
+    PreprocessText -> ChunkText;
+    ChunkText -> SummarizeText;
+    ChunkText -> AnswerQuestion;
+    
+    # Models connection
+    SummarizeText -> T5Small;
+    SummarizeText -> BartLarge;
+    SummarizeText -> DistilBART;
+    SummarizeText -> Pegasus;
+    SummarizeText -> T53B;
+    
+    # Output handling
+    OutputHandling -> TextFile;
+    OutputHandling -> JSONFile;
+    OutputHandling -> PDFFile;
+    OutputHandling -> DocxFile;
+    
+    # Legend
+    subgraph cluster_legend {
+        label="Legend";
+        style=filled;
+        fillcolor="white";
+        LegendFunction [fillcolor="#f9f", label="Function"];
+        LegendInput [fillcolor="#bbf", label="Input"];
+        LegendOutput [fillcolor="#bfb", label="Output"];
+        LegendModel [fillcolor="#fbb", label="Model"];
+        LegendWeb [fillcolor="#fcf", label="Web Interface"];
+    }
+}

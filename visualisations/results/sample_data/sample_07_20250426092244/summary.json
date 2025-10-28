@@ -1,0 +1,17 @@
+{
+  "model": "bart-large",
+  "input_type": "text",
+  "input_length": 1842,
+  "metrics": {
+    "rouge1": 0.5810591502083524,
+    "rouge2": 0.4260760675939599,
+    "rougeL": 0.34287286874305256,
+    "bert_score": 0.722691034728259,
+    "meteor": 0.6809818657796751,
+    "perplexity": 71.10012717065553,
+    "cosine_similarity": 0.741246604411887,
+    "compression_ratio": 76.59808051678864,
+    "processing_time": 6.056935475756268
+  },
+  "timestamp": "2025-04-26T09:22:44.448182"
+}

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summary Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+            background-color: #f8f9fa;
+        }
+        .header-container {
+            background: linear-gradient(135deg, #343a40 0%, #495057 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            border: none;
+            border-radius: 0.5rem;
+        }
+        .card-header {
+            border-radius: 0.5rem 0.5rem 0 0 !important;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0a58ca 0%, #084298 100%);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #198754 0%, #157347 100%);
+            border: none;
+        }
+        .btn-success:hover {
+            background: linear-gradient(135deg, #157347 0%, #125c3b 100%);
+        }
+        .btn-outline-primary {
+            border-color: #0d6efd;
+            color: #0d6efd;
+        }
+        .btn-outline-primary:hover {
+            background-color: #0d6efd;
+            color: white;
+        }
+        .summary-text {
+            background-color: #fff;
+            border-left: 4px solid #0d6efd;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .analysis-icon {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+            color: #0d6efd;
+        }
+        .badge-custom {
+            font-size: 0.9rem;
+            padding: 0.5rem;
+            margin: 0.2rem;
+            border-radius: 1rem;
+        }
+        .nav-pills .nav-link.active {
+            background-color: #0d6efd;
+        }
+        .tab-content {
+            padding: 1.5rem;
+            background-color: #fff;
+            border-radius: 0 0 0.5rem 0.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .sentiment-positive {
+            color: #198754;
+        }
+        .sentiment-negative {
+            color: #dc3545;
+        }
+        .sentiment-neutral {
+            color: #6c757d;
+        }
+        .readability-score {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .readability-label {
+            font-size: 1rem;
+            color: #6c757d;
+        }
+        .progress {
+            height: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .download-option {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .download-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .download-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #0d6efd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-container text-center">
+            <h1><i class="fas fa-file-alt me-2"></i>Summary Results</h1>
+            <p class="lead">AI-generated summary and text analysis</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <!-- Summary Card -->
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0"><i class="fas fa-star me-2"></i>Generated Summary</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="summary-text mb-4">
+                            {{ result.summary }}
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-info">{{ result.model_used }}</span>
+                                <span class="badge bg-secondary">{{ result.word_count }} words</span>
+                            </div>
+                            <a href="/" class="btn btn-outline-primary">
+                                <i class="fas fa-redo me-2"></i>Create New Summary
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Options -->
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h3 class="mb-0"><i class="fas fa-download me-2"></i>Download Options</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="download-option">
+                                    <div class="download-icon">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <h4>Text File</h4>
+                                    <p>Simple text format</p>
+                                    <a href="/download/{{ session_id }}/txt" class="btn btn-outline-primary">
+                                        <i class="fas fa-download me-2"></i>Download TXT
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="download-option">
+                                    <div class="download-icon">
+                                        <i class="fas fa-file-code"></i>
+                                    </div>
+                                    <h4>JSON File</h4>
+                                    <p>Structured data format</p>
+                                    <a href="/download/{{ session_id }}/json" class="btn btn-outline-primary">
+                                        <i class="fas fa-download me-2"></i>Download JSON
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="download-option">
+                                    <div class="download-icon">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </div>
+                                    <h4>PDF File</h4>
+                                    <p>Professional document</p>
+                                    <a href="/download/{{ session_id }}/pdf" class="btn btn-outline-primary">
+                                        <i class="fas fa-download me-2"></i>Download PDF
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="download-option">
+                                    <div class="download-icon">
+                                        <i class="fas fa-file-word"></i>
+                                    </div>
+                                    <h4>Word Document</h4>
+                                    <p>Editable document</p>
+                                    <a href="/download/{{ session_id }}/docx" class="btn btn-outline-primary">
+                                        <i class="fas fa-download me-2"></i>Download DOCX
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Analysis -->
+                <div class="card mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h3 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Text Analysis</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="nav nav-pills mb-3" id="analysis-tabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="keywords-tab" data-bs-toggle="pill" data-bs-target="#keywords" type="button" role="tab">
+                                    <i class="fas fa-key me-2"></i>Keywords
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="entities-tab" data-bs-toggle="pill" data-bs-target="#entities" type="button" role="tab">
+                                    <i class="fas fa-tag me-2"></i>Entities
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="sentiment-tab" data-bs-toggle="pill" data-bs-target="#sentiment" type="button" role="tab">
+                                    <i class="fas fa-smile me-2"></i>Sentiment
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="topic-tab" data-bs-toggle="pill" data-bs-target="#topic" type="button" role="tab">
+                                    <i class="fas fa-folder me-2"></i>Topic
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="readability-tab" data-bs-toggle="pill" data-bs-target="#readability" type="button" role="tab">
+                                    <i class="fas fa-book-reader me-2"></i>Readability
+                                </button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="analysis-tabsContent">
+                            <!-- Keywords Tab -->
+                            <div class="tab-pane fade show active" id="keywords" role="tabpanel" aria-labelledby="keywords-tab">
+                                <h4>Key Terms & Phrases</h4>
+                                <p>The most important words and phrases from the text:</p>
+                                <div>
+                                    {% for keyword in result.analysis.keywords %}
+                                    <span class="badge bg-primary badge-custom">{{ keyword }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            
+                            <!-- Entities Tab -->
+                            <div class="tab-pane fade" id="entities" role="tabpanel" aria-labelledby="entities-tab">
+                                <h4>Named Entities</h4>
+                                <p>People, organizations, locations, and other named entities:</p>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <ul class="list-group">
+                                            {% for entity_tuple in result.analysis.entities %}
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                {{ entity_tuple[0] }}
+                                                <span class="badge bg-info rounded-pill">{{ entity_tuple[1] }}</span>
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Sentiment Tab -->
+                            <div class="tab-pane fade" id="sentiment" role="tabpanel" aria-labelledby="sentiment-tab">
+                                <h4>Sentiment Analysis</h4>
+                                <p>The emotional tone of the text:</p>
+                                <div class="row align-items-center">
+                                    <div class="col-md-6 text-center">
+                                        {% if result.analysis.sentiment > 0.2 %}
+                                        <i class="fas fa-smile fa-5x sentiment-positive mb-3"></i>
+                                        <h4 class="sentiment-positive">Positive</h4>
+                                        {% elif result.analysis.sentiment < -0.2 %}
+                                        <i class="fas fa-frown fa-5x sentiment-negative mb-3"></i>
+                                        <h4 class="sentiment-negative">Negative</h4>
+                                        {% else %}
+                                        <i class="fas fa-meh fa-5x sentiment-neutral mb-3"></i>
+                                        <h4 class="sentiment-neutral">Neutral</h4>
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="progress">
+                                            <div class="progress-bar bg-danger" role="progressbar" style="width: 33%" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100">Negative</div>
+                                            <div class="progress-bar bg-secondary" role="progressbar" style="width: 34%" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100">Neutral</div>
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 33%" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100">Positive</div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span>-1.0</span>
+                                            <span>0.0</span>
+                                            <span>1.0</span>
+                                        </div>
+                                        <div class="text-center mt-3">
+                                            <h5>Score: {{ result.analysis.sentiment }}</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Topic Tab -->
+                            <div class="tab-pane fade" id="topic" role="tabpanel" aria-labelledby="topic-tab">
+                                <h4>Topic Classification</h4>
+                                <p>The main subject categories of the text:</p>
+                                <div class="alert alert-info">
+                                    <i class="fas fa-folder-open me-2"></i>
+                                    <strong>Primary Topic:</strong> {{ result.analysis.topic.primary }} 
+                                    <span class="badge bg-primary">{{ result.analysis.topic.confidence }}% confidence</span>
+                                </div>
+                                
+                                <h5 class="mt-4">Related Topics</h5>
+                                <div class="row">
+                                    {% for topic in result.analysis.topic.secondary %}
+                                    <div class="col-md-6 mb-2">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h6 class="card-title">{{ topic }}</h6>
+                                                <div class="progress">
+                                                    <div class="progress-bar" role="progressbar" 
+                                                         style="width: {{ result.analysis.topic.secondary_scores[loop.index0] }}%" 
+                                                         aria-valuenow="{{ result.analysis.topic.secondary_scores[loop.index0] }}" 
+                                                         aria-valuemin="0" 
+                                                         aria-valuemax="100">{{ result.analysis.topic.secondary_scores[loop.index0] }}%</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            
+                            <!-- Readability Tab -->
+                            <div class="tab-pane fade" id="readability" role="tabpanel" aria-labelledby="readability-tab">
+                                <h4>Readability Analysis</h4>
+                                <p>How easy the text is to read and understand:</p>
+                                
+                                <div class="row align-items-center mb-4">
+                                    <div class="col-md-6 text-center">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Flesch Reading Ease Score</h5>
+                                                <div class="display-4 mb-2">{{ result.analysis.readability.score }}</div>
+                                                <div class="alert alert-{{ 'success' if result.analysis.readability.score|float > 70 else 'warning' if result.analysis.readability.score|float > 50 else 'danger' }}">
+                                                    <strong>{{ result.analysis.readability.level }}</strong>
+                                                </div>
+                                                <p class="text-muted small">Higher scores indicate easier readability (0-100 scale)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="card">
+                                            <div class="card-header bg-light">
+                                                <h5 class="mb-0">Detailed Metrics</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Average Sentence Length</label>
+                                                    <div class="progress mb-2" style="height: 25px;">
+                                                        <div class="progress-bar {{ 'bg-success' if result.analysis.readability.avg_sentence_length|float < 15 else 'bg-warning' if result.analysis.readability.avg_sentence_length|float < 25 else 'bg-danger' }}" 
+                                                             role="progressbar" 
+                                                             style="width: {{ (result.analysis.readability.avg_sentence_length|float * 2)|float if (result.analysis.readability.avg_sentence_length|float * 2) < 100 else 100 }}%" 
+                                                             aria-valuenow="{{ result.analysis.readability.avg_sentence_length }}" 
+                                                             aria-valuemin="0" 
+                                                             aria-valuemax="50">
+                                                            {{ result.analysis.readability.avg_sentence_length }} words
+                                                        </div>
+                                                    </div>
+                                                    <small class="text-muted">Shorter sentences are typically easier to read. Ideal: 15-20 words.</small>
+                                                </div>
+                                                
+                                                <div>
+                                                    <label class="form-label">Complex Word Percentage</label>
+                                                    <div class="progress mb-2" style="height: 25px;">
+                                                        <div class="progress-bar {{ 'bg-success' if result.analysis.readability.complex_word_percent|float < 10 else 'bg-warning' if result.analysis.readability.complex_word_percent|float < 20 else 'bg-danger' }}" 
+                                                             role="progressbar" 
+                                                             style="width: {{ result.analysis.readability.complex_word_percent|float * 2 }}%" 
+                                                             aria-valuenow="{{ result.analysis.readability.complex_word_percent }}" 
+                                                             aria-valuemin="0" 
+                                                             aria-valuemax="50">
+                                                            {{ result.analysis.readability.complex_word_percent }}%
+                                                        </div>
+                                                    </div>
+                                                    <small class="text-muted">Words with 3+ syllables. Lower percentages indicate easier readability.</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card mt-3">
+                                    <div class="card-header bg-light">
+                                        <h5 class="mb-0">Readability Guide</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="alert alert-success">
+                                                    <strong>Easy to Read (70-100)</strong>
+                                                    <p class="mb-0 small">Easily understood by an average 13-15 year old student.</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="alert alert-warning">
+                                                    <strong>Moderately Difficult (50-70)</strong>
+                                                    <p class="mb-0 small">Understood by 15-17 year old students.</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="alert alert-danger">
+                                                    <strong>Difficult to Read (0-50)</strong>
+                                                    <p class="mb-0 small">Best understood by college graduates.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ask Questions -->
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h3 class="mb-0"><i class="fas fa-question-circle me-2"></i>Ask Questions About the Text</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="question-form" class="mb-4">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="question-input" placeholder="Ask a question about the text..." required>
+                                <button class="btn btn-primary" id="ask-button" type="button">
+                                    <i class="fas fa-paper-plane me-2"></i>Ask
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="loading-indicator" class="text-center d-none">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Processing your question...</p>
+                        </div>
+                        
+                        <div id="error-message" class="alert alert-danger d-none">
+                            <i class="fas fa-exclamation-circle me-2"></i><span id="error-text"></span>
+                        </div>
+                        
+                        {% if error %}
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>{{ error }}
+                        </div>
+                        {% endif %}
+                        
+                        <div id="answer-container" class="alert alert-info {% if not answer %}d-none{% endif %}">
+                            <h5><i class="fas fa-question me-2"></i><span id="question-text">{% if question %}{{ question }}{% endif %}</span></h5>
+                            <hr>
+                            <p class="mb-0"><i class="fas fa-comment-dots me-2"></i><span id="answer-text">{% if answer %}{{ answer }}{% endif %}</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-5 py-3 text-center text-muted">
+        <div class="container">
+            <p>Advanced Text Summarizer &copy; 2023</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize syntax highlighting
+            document.querySelectorAll('pre code').forEach((el) => {
+                hljs.highlightElement(el);
+            });
+            // Question answering functionality
+            const askButton = document.getElementById('ask-button');
+            const questionInput = document.getElementById('question-input');
+            const loadingIndicator = document.getElementById('loading-indicator');
+            const errorMessage = document.getElementById('error-message');
+            const errorText = document.getElementById('error-text');
+            const answerContainer = document.getElementById('answer-container');
+            const questionText = document.getElementById('question-text');
+            const answerText = document.getElementById('answer-text');
+            
+            if (askButton && questionInput) {
+                askButton.addEventListener('click', function() {
+                    const question = questionInput.value.trim();
+                    if (!question) {
+                        showError('Please enter a question');
+                        return;
+                    }
+                    
+                    // Show loading indicator
+                    loadingIndicator.classList.remove('d-none');
+                    // Hide previous results
+                    errorMessage.classList.add('d-none');
+                    answerContainer.classList.add('d-none');
+                    
+                    // Get session ID from URL
+                    const sessionId = '{{ session_id }}';
+                    
+                    // Send AJAX request
+                    fetch(`/api/ask_question/${sessionId}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ question: question })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        // Hide loading indicator
+                        loadingIndicator.classList.add('d-none');
+                        
+                        if (data.success) {
+                            // Show answer
+                            questionText.textContent = data.question;
+                            answerText.textContent = data.answer;
+                            answerContainer.classList.remove('d-none');
+                        } else {
+                            // Show error
+                            showError(data.error || 'Failed to get answer');
+                        }
+                    })
+                    .catch(error => {
+                        // Hide loading indicator
+                        loadingIndicator.classList.add('d-none');
+                        // Show error
+                        showError('Network error: ' + error.message);
+                    });
+                });
+                
+                // Allow pressing Enter to submit
+                questionInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        askButton.click();
+                    }
+                });
+            }
+            
+            function showError(message) {
+                errorText.textContent = message;
+                errorMessage.classList.remove('d-none');
+            }
+        });
+    </script>
+</body>
+</html>

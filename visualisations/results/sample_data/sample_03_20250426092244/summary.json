@@ -1,0 +1,17 @@
+{
+  "model": "pegasus",
+  "input_type": "video",
+  "input_length": 4156,
+  "metrics": {
+    "rouge1": 0.7788398700814998,
+    "rouge2": 0.26892123591783507,
+    "rougeL": 0.5240675492275809,
+    "bert_score": 0.5173757472021587,
+    "meteor": 0.6117022827473799,
+    "perplexity": 42.01802627423919,
+    "cosine_similarity": 0.6499643365898332,
+    "compression_ratio": 66.49770116338816,
+    "processing_time": 24.360765992136763
+  },
+  "timestamp": "2025-04-26T09:22:44.445182"
+}

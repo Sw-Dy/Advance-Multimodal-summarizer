@@ -1,0 +1,392 @@
+digraph TextSummariserPipeline {
+    // Graph settings
+    graph [rankdir=TB, fontname="Arial", splines=ortho, nodesep=0.8, ranksep=0.8];
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, fillcolor="#E0E0E0", color="#333333", margin="0.2,0.1"];
+    edge [fontname="Arial", fontsize=10, color="#555555"];
+
+    // Title
+    title [label="Enhanced Text Summarization Pipeline\nWith Multi-Modal Input Processing", shape=none, fontsize=18, fontcolor="#333333", margin="0.5,0.5"];
+
+    // Input nodes
+    subgraph cluster_input {
+        label="Multi-Modal Input Processing";
+        style=filled;
+        color="#DDDDDD";
+        fontsize=14;
+        
+        input [label="Multi-Modal Input", fillcolor="#B3E5FC"];
+        
+        // Standard inputs
+        subgraph cluster_standard_inputs {
+            label="Standard Inputs";
+            style=filled;
+            color="#E0E0E0";
+            fontsize=12;
+            
+            text_input [label="Text Input", fillcolor="#B3E5FC"];
+            file_input [label="File Input", fillcolor="#B3E5FC"];
+        }
+        
+        // Enhanced inputs (novel)
+        subgraph cluster_enhanced_inputs {
+            label="Enhanced Inputs";
+            style=filled;
+            color="#FFE0B2";
+            fontsize=12;
+            
+            pdf_input [label="PDF Input", fillcolor="#B3E5FC"];
+            pdf_extraction [label="Enhanced PDF\nExtraction", fillcolor="#FFCCBC"];
+            
+            image_input [label="Image Input", fillcolor="#B3E5FC"];
+            ocr_processing [label="Advanced OCR\nProcessing", fillcolor="#FFCCBC"];
+            
+            audio_input [label="Audio Input", fillcolor="#B3E5FC"];
+            audio_transcription_input [label="Multi-Model\nTranscription", fillcolor="#FFCCBC"];
+            
+            video_input [label="Video Input", fillcolor="#B3E5FC"];
+            video_pipeline [label="Novel Video\nPipeline", fillcolor="#FFCCBC"];
+            
+            pdf_input -> pdf_extraction;
+            image_input -> ocr_processing;
+            audio_input -> audio_transcription_input;
+            video_input -> video_pipeline;
+        }
+        
+        input -> text_input;
+        input -> file_input;
+        input -> pdf_input;
+        input -> image_input;
+        input -> audio_input;
+        input -> video_input;
+    }
+
+    // Preprocessing nodes
+    subgraph cluster_preprocess {
+        label="Text Preprocessing";
+        style=filled;
+        color="#DDDDDD";
+        fontsize=14;
+        
+        preprocess [label="Text Preprocessing", fillcolor="#C8E6C9"];
+        
+        // Standard preprocessing
+        subgraph cluster_standard_preprocess {
+            label="Standard Processing";
+            style=filled;
+            color="#E0E0E0";
+            fontsize=12;
+            
+            text_cleaning [label="Text Cleaning", fillcolor="#C8E6C9"];
+            tokenization [label="Tokenization", fillcolor="#C8E6C9"];
+            normalization [label="Text Normalization", fillcolor="#C8E6C9"];
+            
+            text_cleaning -> tokenization;
+            tokenization -> normalization;
+        }
+        
+        // Enhanced language processing (novel)
+        subgraph cluster_enhanced_language {
+            label="Enhanced Language Processing";
+            style=filled;
+            color="#FFE0B2";
+            fontsize=12;
+            
+            language_detection [label="Language Detection\n& Translation", fillcolor="#FFCCBC"];
+            chunking [label="Enhanced Text Chunking\nwith Sentence Boundaries", fillcolor="#FFCCBC"];
+            coherence [label="Post-Processing\nfor Coherence", fillcolor="#FFCCBC"];
+            transitions [label="Transition Phrases\nAddition", fillcolor="#FFCCBC"];
+            
+            language_detection -> chunking;
+            chunking -> coherence;
+            coherence -> transitions;
+        }
+        
+        preprocess -> text_cleaning;
+        preprocess -> language_detection;
+    }
+
+    // Video processing nodes
+    subgraph cluster_video {
+        label="Video Processing Pipeline";
+        style=filled;
+        color="#DDDDDD";
+        fontsize=14;
+        
+        video_process [label="Video Processing", fillcolor="#C8E6C9"];
+        
+        // Standard video processing
+        subgraph cluster_standard_video {
+            label="Standard Video Processing";
+            style=filled;
+            color="#E0E0E0";
+            fontsize=12;
+            
+            basic_frame_extraction [label="Basic Frame\nExtraction", fillcolor="#C8E6C9"];
+            basic_scene_detection [label="Basic Scene\nDetection", fillcolor="#C8E6C9"];
+            basic_caption [label="Basic Caption\nGeneration", fillcolor="#C8E6C9"];
+            basic_audio [label="Audio\nExtraction", fillcolor="#C8E6C9"];
+            basic_transcription [label="Audio\nTranscription", fillcolor="#C8E6C9"];
+            
+            basic_frame_extraction -> basic_scene_detection;
+            basic_scene_detection -> basic_caption;
+            basic_audio -> basic_transcription;
+        }
+        
+        // Enhanced video processing (novel)
+        subgraph cluster_enhanced_video {
+            label="Enhanced Video Processing";
+            style=filled;
+            color="#FFE0B2";
+            fontsize=12;
+            
+            frame_extraction [label="Adaptive Frame\nExtraction", fillcolor="#FFCCBC"];
+            scene_detection [label="Intelligent Scene\nChange Detection", fillcolor="#FFCCBC"];
+            caption_generation [label="Enhanced Caption\nGeneration", fillcolor="#FFCCBC"];
+            audio_extraction [label="Multi-Method\nAudio Extraction", fillcolor="#FFCCBC"];
+            audio_transcription [label="Redundant Audio\nTranscription", fillcolor="#FFCCBC"];
+            caption_grouping [label="Semantic Caption\nGrouping", fillcolor="#FFCCBC"];
+            narrative_generation [label="Coherent Narrative\nGeneration", fillcolor="#FFCCBC"];
+            grammar_correction [label="Grammar & Style\nCorrection", fillcolor="#FFCCBC"];
+            
+            frame_extraction -> scene_detection;
+            scene_detection -> caption_generation;
+            audio_extraction -> audio_transcription;
+            caption_generation -> caption_grouping;
+            audio_transcription -> caption_grouping;
+            caption_grouping -> narrative_generation;
+            narrative_generation -> grammar_correction;
+        }
+        
+        video_process -> basic_frame_extraction;
+        video_process -> basic_audio;
+        video_process -> frame_extraction;
+        video_process -> audio_extraction;
+    }
+
+    // Model selection and optimization
+    subgraph cluster_model {
+        label="Model Selection & Optimization";
+        style=filled;
+        color="#DDDDDD";
+        fontsize=14;
+        
+        model_selection [label="Model Selection", fillcolor="#C8E6C9"];
+        
+        // Standard models
+        subgraph cluster_standard_models {
+            label="Standard Models";
+            style=filled;
+            color="#E0E0E0";
+            fontsize=12;
+            
+            t5_small [label="T5-Small", fillcolor="#C8E6C9"];
+            bart_large [label="BART-Large-CNN", fillcolor="#C8E6C9"];
+            distilbart [label="DistilBART", fillcolor="#C8E6C9"];
+            pegasus [label="Pegasus-XSum", fillcolor="#C8E6C9"];
+            t5_3b [label="T5-3B\n(Memory-Optimized)", fillcolor="#C8E6C9"];
+            
+            model_selection -> t5_small;
+            model_selection -> bart_large;
+            model_selection -> distilbart;
+            model_selection -> pegasus;
+            model_selection -> t5_3b;
+        }
+        
+        // Enhanced optimization (novel)
+        subgraph cluster_enhanced_optimization {
+            label="Enhanced Optimization";
+            style=filled;
+            color="#FFE0B2";
+            fontsize=12;
+            
+            rouge_optimization [label="ROUGE Score\nOptimization", fillcolor="#FFCCBC"];
+            adaptive_params [label="Adaptive Generation\nParameters", fillcolor="#FFCCBC"];
+            memory_optimization [label="Memory Usage\nOptimization", fillcolor="#FFCCBC"];
+            dynamic_model_selection [label="Dynamic Model\nSelection", fillcolor="#FFCCBC"];
+            
+            model_selection -> rouge_optimization;
+            model_selection -> adaptive_params;
+            model_selection -> memory_optimization;
+            model_selection -> dynamic_model_selection;
+        }
+    }
+
+    // Carbon emissions tracking
+    subgraph cluster_carbon {
+        label="Efficiency & Emissions";
+        style=filled;
+        color="#DDDDDD";
+        fontsize=14;
+        
+        carbon_emissions [label="Efficiency & Emissions\nTracking", fillcolor="#C8E6C9"];
+        
+        // Standard efficiency tracking
+        subgraph cluster_standard_efficiency {
+            label="Standard Efficiency";
+            style=filled;
+            color="#E0E0E0";
+            fontsize=12;
+            
+            performance_metrics [label="Performance\nMetrics", fillcolor="#C8E6C9"];
+            resource_usage [label="Resource\nUsage", fillcolor="#C8E6C9"];
+            execution_time [label="Execution\nTime", fillcolor="#C8E6C9"];
+            
+            carbon_emissions -> performance_metrics;
+            carbon_emissions -> resource_usage;
+            carbon_emissions -> execution_time;
+        }
+        
+        // Enhanced carbon tracking (novel)
+        subgraph cluster_enhanced_carbon {
+            label="Enhanced Carbon Tracking";
+            style=filled;
+            color="#FFE0B2";
+            fontsize=12;
+            
+            model_emissions [label="Model-Specific\nEmissions", fillcolor="#FFCCBC"];
+            operation_emissions [label="Operation-Level\nEmissions", fillcolor="#FFCCBC"];
+            environmental_metrics [label="Environmental\nImpact Metrics", fillcolor="#FFCCBC"];
+            emissions_visualization [label="Emissions\nVisualization", fillcolor="#FFCCBC"];
+            
+            carbon_emissions -> model_emissions;
+            carbon_emissions -> operation_emissions;
+            carbon_emissions -> environmental_metrics;
+            carbon_emissions -> emissions_visualization;
+        }
+    }
+
+    // Analysis nodes
+    subgraph cluster_analysis {
+        label="Text Analysis";
+        style=filled;
+        color="#DDDDDD";
+        fontsize=14;
+        
+        analysis [label="Text Analysis", fillcolor="#C8E6C9"];
+        
+        // Standard analysis
+        subgraph cluster_standard_analysis {
+            label="Standard Analysis";
+            style=filled;
+            color="#E0E0E0";
+            fontsize=12;
+            
+            basic_keyword [label="Basic Keyword\nExtraction", fillcolor="#C8E6C9"];
+            basic_sentiment [label="Basic Sentiment\nAnalysis", fillcolor="#C8E6C9"];
+            
+            analysis -> basic_keyword;
+            analysis -> basic_sentiment;
+        }
+        
+        // Enhanced analysis (novel)
+        subgraph cluster_enhanced_analysis {
+            label="Enhanced Analysis";
+            style=filled;
+            color="#FFE0B2";
+            fontsize=12;
+            
+            keyword_extraction [label="Advanced Keyword\n& Entity Extraction", fillcolor="#FFCCBC"];
+            sentiment_analysis [label="Deep Sentiment\n& Topic Analysis", fillcolor="#FFCCBC"];
+            readability_scoring [label="Readability\nScoring", fillcolor="#FFCCBC"];
+            bias_detection [label="Bias\nDetection", fillcolor="#FFCCBC"];
+            
+            analysis -> keyword_extraction;
+            analysis -> sentiment_analysis;
+            analysis -> readability_scoring;
+            analysis -> bias_detection;
+        }
+    }
+
+    // Output nodes
+    subgraph cluster_output {
+        label="Output Processing";
+        style=filled;
+        color="#DDDDDD";
+        fontsize=14;
+        
+        output [label="Output Processing", fillcolor="#C8E6C9"];
+        
+        // Standard output formats
+        subgraph cluster_standard_output {
+            label="Standard Output";
+            style=filled;
+            color="#E0E0E0";
+            fontsize=12;
+            
+            txt_output [label="TXT", fillcolor="#C8E6C9"];
+            json_output [label="JSON", fillcolor="#C8E6C9"];
+            
+            output -> txt_output;
+            output -> json_output;
+        }
+        
+        // Enhanced output formats (novel)
+        subgraph cluster_enhanced_output {
+            label="Enhanced Output Formats";
+            style=filled;
+            color="#FFE0B2";
+            fontsize=12;
+            
+            pdf_output [label="PDF Output\nwith Styling", fillcolor="#FFCCBC"];
+            docx_output [label="DOCX Output\nwith Formatting", fillcolor="#FFCCBC"];
+            markdown_output [label="Markdown Output\nwith Formatting", fillcolor="#FFCCBC"];
+            interactive_output [label="Interactive\nVisualizations", fillcolor="#FFCCBC"];
+            
+            output -> pdf_output;
+            output -> docx_output;
+            output -> markdown_output;
+            output -> interactive_output;
+        }
+    }
+
+    // Main pipeline connections
+    // Input to preprocessing
+    text_input -> preprocess;
+    file_input -> preprocess;
+    pdf_extraction -> preprocess;
+    ocr_processing -> preprocess;
+    audio_transcription_input -> preprocess;
+    video_pipeline -> preprocess;
+    
+    // Preprocessing to model selection
+    normalization -> model_selection;
+    transitions -> model_selection;
+    
+    // Video processing connections
+    video_input -> video_process;
+    grammar_correction -> analysis;
+    
+    // Model to analysis
+    t5_small -> analysis;
+    bart_large -> analysis;
+    distilbart -> analysis;
+    pegasus -> analysis;
+    t5_3b -> analysis;
+    
+    // Analysis to output
+    basic_keyword -> output;
+    basic_sentiment -> output;
+    keyword_extraction -> output;
+    sentiment_analysis -> output;
+    readability_scoring -> output;
+    bias_detection -> output;
+    
+    // Carbon emissions to output
+    performance_metrics -> output;
+    resource_usage -> output;
+    execution_time -> output;
+    environmental_metrics -> output [label="Environmental\nMetrics"];
+    
+    // Legend
+    subgraph cluster_legend {
+        label="Legend";
+        style=filled;
+        color="#E0E0E0";
+        fontsize=14;
+        
+        legend_standard [label="Standard Component", style=filled, fillcolor="#C8E6C9"];
+        legend_novel [label="Novel Component", style=filled, fillcolor="#FFCCBC"];
+        legend_standard_section [label="Standard Section", style=filled, color="#E0E0E0"];
+        legend_novel_section [label="Novel Section", style=filled, color="#FFE0B2"];
+    }
+}

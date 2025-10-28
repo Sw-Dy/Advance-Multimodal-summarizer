@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Text Summarizer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+            background-color: #f8f9fa;
+        }
+        .header-container {
+            background: linear-gradient(135deg, #343a40 0%, #495057 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            border: none;
+            border-radius: 0.5rem;
+        }
+        .card-header {
+            border-radius: 0.5rem 0.5rem 0 0 !important;
+        }
+        .model-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .model-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .model-card.selected {
+            border: 2px solid #0d6efd;
+            background-color: rgba(13, 110, 253, 0.05);
+        }
+        .upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        .upload-area:hover {
+            background-color: #f1f3f5;
+            border-color: #0d6efd;
+        }
+        .tab-content {
+            padding: 1.5rem;
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 0.5rem 0.5rem;
+        }
+        .nav-tabs .nav-link {
+            border-radius: 0.5rem 0.5rem 0 0;
+        }
+        .nav-tabs .nav-link.active {
+            font-weight: 600;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0a58ca 0%, #084298 100%);
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #0d6efd;
+        }
+        .feature-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-container text-center">
+            <h1><i class="fas fa-file-alt me-2"></i>Advanced Text Summarizer</h1>
+            <p class="lead">Powerful NLP-based text analysis and summarization</p>
+        </div>
+
+        <!-- Features Overview -->
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="card feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4>AI-Powered Summarization</h4>
+                    <p>State-of-the-art transformer models for high-quality summaries</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h4>Advanced Text Analysis</h4>
+                    <p>Extract keywords, entities, sentiment, and more</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-export"></i>
+                    </div>
+                    <h4>Multiple Export Formats</h4>
+                    <p>Download your summaries as TXT, JSON, PDF, or DOCX</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <form action="/summarize" method="post" enctype="multipart/form-data">
+                    <!-- Model Selection -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h3 class="mb-0"><i class="fas fa-brain me-2"></i>Step 1: Choose a Summarization Model</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <div class="card model-card" onclick="selectModel('t5-small')">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">T5-Small</h5>
+                                            <p class="card-text">Fast processing, good for quick summaries</p>
+                                            <span class="badge bg-success">Speed: Fast</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card model-card selected" onclick="selectModel('bart-large')">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">BART-Large</h5>
+                                            <p class="card-text">High-quality summaries, balanced performance</p>
+                                            <span class="badge bg-warning">Speed: Medium</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card model-card" onclick="selectModel('distilbart')">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">DistilBART</h5>
+                                            <p class="card-text">Faster than BART with comparable quality</p>
+                                            <span class="badge bg-info">Speed: Medium-Fast</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card model-card" onclick="selectModel('pegasus')">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">Pegasus</h5>
+                                            <p class="card-text">Optimized for abstractive summarization</p>
+                                            <span class="badge bg-danger">Speed: Slow</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="hidden" name="model_choice" id="model_choice" value="bart-large">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Options -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-success text-white">
+                            <h3 class="mb-0"><i class="fas fa-file-import me-2"></i>Step 2: Provide Input</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul class="nav nav-tabs" id="inputTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="text-tab" data-bs-toggle="tab" data-bs-target="#text" type="button" role="tab" aria-controls="text" aria-selected="true">
+                                        <i class="fas fa-keyboard me-2"></i>Text
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="file-tab" data-bs-toggle="tab" data-bs-target="#file" type="button" role="tab" aria-controls="file" aria-selected="false">
+                                        <i class="fas fa-file-alt me-2"></i>Text File
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="pdf-tab" data-bs-toggle="tab" data-bs-target="#pdf" type="button" role="tab" aria-controls="pdf" aria-selected="false">
+                                        <i class="fas fa-file-pdf me-2"></i>PDF
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="image-tab" data-bs-toggle="tab" data-bs-target="#image" type="button" role="tab" aria-controls="image" aria-selected="false">
+                                        <i class="fas fa-image me-2"></i>Image
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="audio-tab" data-bs-toggle="tab" data-bs-target="#audio" type="button" role="tab" aria-controls="audio" aria-selected="false">
+                                        <i class="fas fa-microphone me-2"></i>Audio
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="video-tab" data-bs-toggle="tab" data-bs-target="#video" type="button" role="tab" aria-controls="video" aria-selected="false">
+                                        <i class="fas fa-video me-2"></i>Video
+                                    </button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="inputTabsContent">
+                                <!-- Text Input -->
+                                <div class="tab-pane fade show active" id="text" role="tabpanel" aria-labelledby="text-tab">
+                                    <div class="mb-3">
+                                        <label for="text_input" class="form-label">Enter text to summarize:</label>
+                                        <textarea class="form-control" id="text_input" name="text_input" rows="10" placeholder="Paste your text here..."></textarea>
+                                    </div>
+                                </div>
+                                
+                                <!-- Text File Input -->
+                                <div class="tab-pane fade" id="file" role="tabpanel" aria-labelledby="file-tab">
+                                    <div class="upload-area">
+                                        <i class="fas fa-file-alt fa-3x mb-3"></i>
+                                        <h4>Upload Text File</h4>
+                                        <p>Drag and drop a text file or click to browse</p>
+                                        <input type="file" class="form-control" id="file_input" name="file_input" accept=".txt,.md,.html,.csv">
+                                    </div>
+                                </div>
+                                
+                                <!-- PDF Input -->
+                                <div class="tab-pane fade" id="pdf" role="tabpanel" aria-labelledby="pdf-tab">
+                                    <div class="upload-area">
+                                        <i class="fas fa-file-pdf fa-3x mb-3"></i>
+                                        <h4>Upload PDF Document</h4>
+                                        <p>Drag and drop a PDF file or click to browse</p>
+                                        <input type="file" class="form-control" id="pdf_input" name="pdf_input" accept=".pdf">
+                                    </div>
+                                </div>
+                                
+                                <!-- Image Input -->
+                                <div class="tab-pane fade" id="image" role="tabpanel" aria-labelledby="image-tab">
+                                    <div class="upload-area">
+                                        <i class="fas fa-image fa-3x mb-3"></i>
+                                        <h4>Upload Image with Text</h4>
+                                        <p>Drag and drop an image file or click to browse</p>
+                                        <input type="file" class="form-control" id="image_input" name="image_input" accept=".jpg,.jpeg,.png,.gif,.bmp">
+                                    </div>
+                                </div>
+                                
+                                <!-- Audio Input -->
+                                <div class="tab-pane fade" id="audio" role="tabpanel" aria-labelledby="audio-tab">
+                                    <div class="upload-area">
+                                        <i class="fas fa-microphone fa-3x mb-3"></i>
+                                        <h4>Upload Audio File</h4>
+                                        <p>Drag and drop an audio file or click to browse</p>
+                                        <input type="file" class="form-control" id="audio_input" name="audio_input" accept=".mp3,.wav,.ogg,.m4a">
+                                    </div>
+                                </div>
+                                
+                                <!-- Video Input -->
+                                <div class="tab-pane fade" id="video" role="tabpanel" aria-labelledby="video-tab">
+                                    <div class="upload-area">
+                                        <i class="fas fa-video fa-3x mb-3"></i>
+                                        <h4>Upload Video File</h4>
+                                        <p>Drag and drop a video file or click to browse</p>
+                                        <input type="file" class="form-control" id="video_input" name="video_input" accept=".mp4,.mov,.avi,.mkv">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Options -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h3 class="mb-0"><i class="fas fa-sliders-h me-2"></i>Step 3: Configure Summary Options</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="max_words" class="form-label">Maximum Words in Summary:</label>
+                                        <input type="range" class="form-range" id="max_words" name="max_words" min="50" max="500" value="150" oninput="updateWordCount(this.value)">
+                                        <div class="d-flex justify-content-between">
+                                            <span>50 words</span>
+                                            <span id="word_count_display">150 words</span>
+                                            <span>500 words</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-magic me-2"></i>Generate Summary
+                        </button>
+                    </div>
+
+                    <!-- Error Display -->
+                    {% if error %}
+                    <div class="alert alert-danger mt-4" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>{{ error }}
+                    </div>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-5 py-3 text-center text-muted">
+        <div class="container">
+            <p>Advanced Text Summarizer &copy; 2023</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function selectModel(model) {
+            // Remove selected class from all model cards
+            document.querySelectorAll('.model-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked model card
+            event.currentTarget.classList.add('selected');
+            
+            // Update hidden input value
+            document.getElementById('model_choice').value = model;
+        }
+        
+        function updateWordCount(value) {
+            document.getElementById('word_count_display').textContent = value + ' words';
+        }
+    </script>
+</body>
+</html>

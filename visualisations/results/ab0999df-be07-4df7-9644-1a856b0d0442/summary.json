@@ -1,0 +1,51 @@
+{
+    "summary": "Meet the scientists who are working on some of the world's most challenging problems.",
+    "original_text": "Seminar Details\n1. Each group's seminar should last around ten minutes:\n2. It\nis   required\nthat\nyou\nsubmit\na\nhard\ncopy\nof\na\nreport\nin\nconnection\nwith\nyour   presentation\nto\nyour  assigned\ngroup\nmentor:\nSeminar\n1\nFundamental overview of the topic.\nSeminar\n2\nEach group member is required to review at least three research papers\nfrom recent conferences or journals, which will be presented:\nSeminar\n3\nIdentify the problem statement within the intended field of study and\ncome up with a solution_",
+    "analysis": {
+        "keywords": [
+            "least three research papers",
+            "last around ten minutes",
+            "seminar 1 fundamental overview",
+            "seminar details 1",
+            "problem statement within",
+            "seminar 3 identify",
+            "assigned group mentor",
+            "seminar 2",
+            "recent conferences",
+            "intended field"
+        ],
+        "entities": [
+            [
+                "Seminar Details",
+                "PERSON"
+            ],
+            [
+                "1",
+                "CARDINAL"
+            ],
+            [
+                "around ten minutes",
+                "TIME"
+            ],
+            [
+                "2",
+                "CARDINAL"
+            ],
+            [
+                "1",
+                "CARDINAL"
+            ],
+            [
+                "2",
+                "CARDINAL"
+            ],
+            [
+                "at least three",
+                "CARDINAL"
+            ]
+        ],
+        "sentiment": -0.11833333333333333,
+        "topic": "Health",
+        "readability": 42.21
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "model": "distilbart",
+  "input_type": "text",
+  "input_length": 1178,
+  "metrics": {
+    "rouge1": 0.6717520533574044,
+    "rouge2": 0.48771737436005436,
+    "rougeL": 0.5749931586917965,
+    "bert_score": 0.8938347456896221,
+    "meteor": 0.5775517753787199,
+    "perplexity": 80.52760557677819,
+    "cosine_similarity": 0.8186523731431139,
+    "compression_ratio": 59.15358152284803,
+    "processing_time": 29.10758823032221
+  },
+  "timestamp": "2025-04-26T09:22:44.454182"
+}

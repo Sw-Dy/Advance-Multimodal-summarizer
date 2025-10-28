@@ -1,0 +1,109 @@
+
+digraph TextSummariser {
+    rankdir=LR;  // Left to right layout for landscape orientation
+    node [shape=box, style=filled, fontname="Arial"];
+    edge [fontname="Arial", fontsize=10];
+    
+    // Define node styles
+    node [shape=box, style=filled, color=black, fontcolor=black];
+    
+    // Main process flow - simplified for abstraction
+    Input [label="Input\nSources", fillcolor="#D6EAF8"];
+    Processing [label="Text\nProcessing", fillcolor="#D5F5E3"];
+    ModelEngine [label="Model\nEngine", fillcolor="#FADBD8"];
+    Enhancement [label="Enhancement\n& Analysis", fillcolor="#FCF3CF"];
+    Output [label="Output\nFormats", fillcolor="#D6EAF8"];
+    
+    // Main flow connections
+    Input -> Processing [label="Raw Content"];
+    Processing -> ModelEngine [label="Processed Text"];
+    ModelEngine -> Enhancement [label="Generated Summary"];
+    Enhancement -> Output [label="Enhanced Summary"];
+    
+    // Input types - simplified
+    subgraph cluster_input {
+        label="Input Types";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#D6EAF8"];
+        
+        DocumentInputs [label="Document Inputs\n(Text, PDF)"];
+        MediaInputs [label="Media Inputs\n(Image, Audio, Video)"];
+        
+        // Connect input types to main Input node
+        DocumentInputs -> Input;
+        MediaInputs -> Input;
+    }
+    
+    // Processing subgraph - simplified
+    subgraph cluster_processing {
+        label="Processing Pipeline";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#D5F5E3"];
+        
+        TextPrep [label="Text Preparation\n(Cleaning, Translation)"];
+        Chunking [label="Text Chunking"];
+        
+        // Connect processing steps
+        TextPrep -> Chunking;
+        
+        // Connect to main Processing node
+        Processing -> TextPrep [dir=back];
+    }
+    
+    // Model selection - simplified
+    subgraph cluster_models {
+        label="Model Selection";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#FADBD8"];
+        
+        SmallModels [label="Lightweight Models\n(T5-Small, DistilBART)"];
+        LargeModels [label="High-Quality Models\n(BART-Large, Pegasus, T5-3B)"];
+        
+        // Connect models to model engine
+        ModelEngine -> SmallModels [dir=back];
+        ModelEngine -> LargeModels [dir=back];
+    }
+    
+    // Analysis features - simplified
+    subgraph cluster_analysis {
+        label="Analysis Features";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#FCF3CF"];
+        
+        ContentAnalysis [label="Content Analysis\n(Keywords, Entities, Topics)"];
+        QualityAnalysis [label="Quality Analysis\n(Sentiment, Bias, Readability)"];
+        
+        // Connect analysis features to Enhancement node
+        Enhancement -> ContentAnalysis [dir=back];
+        Enhancement -> QualityAnalysis [dir=back];
+    }
+    
+    // Output formats - simplified
+    subgraph cluster_output {
+        label="Output Formats";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor="#D6EAF8"];
+        
+        TextOutputs [label="Text Outputs\n(TXT, JSON)"];
+        DocumentOutputs [label="Document Outputs\n(PDF, DOCX, Web)"];
+        
+        // Connect output formats to main Output node
+        Output -> TextOutputs;
+        Output -> DocumentOutputs;
+    }
+    
+    // Question answering path (alternative flow)
+    QA [label="Question\nAnswering", fillcolor="#E8DAEF"];
+    Processing -> QA [label="Processed Text", style=dashed];
+    QA -> Output [label="Answers", style=dashed];
+    
+    // Label the diagram
+    labelloc="t";
+    label="Text Summariser System - Abstract Flow";
+    fontsize=20;
+}

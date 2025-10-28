@@ -1,0 +1,17 @@
+{
+  "model": "t5-small",
+  "input_type": "pdf",
+  "input_length": 3992,
+  "metrics": {
+    "rouge1": 0.5400375743753846,
+    "rouge2": 0.4074073506416638,
+    "rougeL": 0.6563101223915431,
+    "bert_score": 0.656084672435736,
+    "meteor": 0.7768146448708274,
+    "perplexity": 76.45583501823202,
+    "cosine_similarity": 0.9070499903199047,
+    "compression_ratio": 81.3397477775036,
+    "processing_time": 26.148420592306408
+  },
+  "timestamp": "2025-04-26T09:23:53.361499"
+}

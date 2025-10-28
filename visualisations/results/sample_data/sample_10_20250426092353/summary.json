@@ -1,0 +1,17 @@
+{
+  "model": "bart-large",
+  "input_type": "pdf",
+  "input_length": 1681,
+  "metrics": {
+    "rouge1": 0.7346036817546178,
+    "rouge2": 0.271477408431701,
+    "rougeL": 0.3877384648380251,
+    "bert_score": 0.6303466104934875,
+    "meteor": 0.60367674806642,
+    "perplexity": 37.217343039307394,
+    "cosine_similarity": 0.5881173929153485,
+    "compression_ratio": 60.30967107649076,
+    "processing_time": 26.55783139777312
+  },
+  "timestamp": "2025-04-26T09:23:53.377464"
+}

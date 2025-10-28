@@ -1,0 +1,118 @@
+{
+    "summary": "Global warming refers to long-term increase in Earth's average surface temperature due to human activities. Human activities release large amounts of greenhouse gases. gases trap heat sun , preventing it escaping back space , leading to global warming. impacts of global warming already evident in rising global temperatures , melting ice caps , rising sea levels. An increase in extreme weather events as hurricanes , droughts , heatwaves , wildfires. Global warming is loss of Arctic Antarctic ice sheets, contribute to rising sea levels, threatening coastal cities island nations. As polar ice melts, it disrupts ocean currents weather patterns, potentially leading to frequent severe climate events. Higher temperatures contribute to expansion of deserts exacerbate drought conditions. Regions depend on glacial meltwater freshwater supply. Rising temperatures increase spread of vector-borne diseases like malaria dengue fever , thrive in warmer climates. Extreme heat poses a direct risk to human life , particularly",
+    "original_text": "\r\n2\r\nGlobal warming is one of the most pressing issues of our time, with far-reaching consequences for \r\nthe environment, biodiversity, and human civilization. It refers to the long-term increase in Earth's \r\naverage surface temperature due to human activities, primarily the burning of fossil fuels, \r\ndeforestation, and industrial emissions, which release large amounts of greenhouse gases such as \r\ncarbon dioxide (CO\u2082), methane (CH\u2084), and nitrous oxide (N\u2082O) into the atmosphere. These gases trap \r\nheat from the sun, preventing it from escaping back into space, leading to the \"greenhouse effect,\" \r\nwhich causes the planet to warm up. While natural factors such as volcanic eruptions and solar \r\nradiation also influence the Earth's climate, scientific consensus strongly supports the fact that \r\nhuman activities have significantly accelerated global warming since the Industrial Revolution. The \r\nimpacts of global warming are already evident in rising global temperatures, melting ice caps, rising \r\nsea levels, and an increase in extreme weather events such as hurricanes, droughts, heatwaves, and \r\nwildfires. One of the most concerning effects of global warming is the loss of Arctic and Antarctic ice \r\nsheets, which contribute to rising sea levels, threatening coastal cities and island nations. Moreover, \r\nas the polar ice melts, it disrupts ocean currents and weather patterns, potentially leading to more \r\nfrequent and severe climate events worldwide. In addition to rising sea levels, global warming has \r\nalso resulted in the acidification of oceans due to increased CO\u2082 absorption, harming marine life, \r\nparticularly coral reefs, which provide shelter and sustenance to a vast number of marine species. \r\nThe destruction of coral reefs, often referred to as the \"rainforests of the sea,\" leads to biodiversity \r\nloss and disrupts marine ecosystems, affecting both wildlife and human communities dependent on \r\nfishing and tourism industries. Furthermore, higher temperatures contribute to the expansion of \r\ndeserts and exacerbate drought conditions, leading to food and water scarcity in many parts of the \r\nworld. Regions that depend on glacial meltwater for their freshwater supply, such as the Himalayas, \r\nAndes, and Alps, are experiencing reduced water availability as glaciers recede. This, in turn, affects \r\nagriculture, drinking water supplies, and hydropower generation, creating challenges for millions of \r\npeople. Global warming also has severe consequences for human health, as rising temperatures \r\nincrease the spread of vector-borne diseases like malaria and dengue fever, which thrive in warmer \r\nclimates. Additionally, extreme heat poses a direct risk to human life, particularly for vulnerable \r\npopulations such as the elderly, children, and those with preexisting health conditions. Heatwaves \r\nhave become more frequent and intense, leading to heat-related illnesses and fatalities worldwide. \r\nThe economic impacts of global warming are also profound, affecting industries such as agriculture, \r\nfisheries, insurance, and real estate. Crop yields are declining due to unpredictable weather \r\npatterns, reduced rainfall, and soil degradation, threatening food security for millions of people. \r\nFarmers face challenges adapting to changing climatic conditions, and some may be forced to \r\nabandon traditional agricultural practices, leading to displacement and loss of livelihoods. The \r\nfinancial burden of climate-related disasters, such as hurricanes, floods, and wildfires, is mounting, \r\nwith governments and insurance companies struggling to cover the costs of damages and recovery \r\nefforts. In response to these challenges, international efforts have been made to combat global \r\nwarming through agreements like the Paris Agreement, which aims to limit global temperature rise \r\nto well below 2\u00b0C above pre-industrial levels, with efforts to keep it below 1.5\u00b0C. Countries are \r\nencouraged to reduce their greenhouse gas emissions, transition to renewable energy sources like \r\nsolar and wind power, and adopt sustainable practices in various sectors, including transportation, \r\nmanufacturing, and agriculture. Renewable energy sources are key to mitigating global warming, as \r\nthey reduce dependence on fossil fuels and decrease carbon emissions. Advances in clean energy \r\ntechnologies, such as electric vehicles, energy-efficient buildings, and carbon capture and storage, \r\noffer promising solutions to reduce the human impact on the environment. However, transitioning \r\nto a low-carbon economy requires significant investment, policy support, and cooperation at local, \r\nnational, and global levels. In addition to technological solutions, individuals can also contribute to \r\nreducing global warming by making conscious choices in their daily lives. Simple actions such as \r\nconserving energy, reducing waste, using public transportation, and adopting a plant-based diet can \r\ncollectively make a significant impact. Raising awareness about climate change and advocating for \r\npolicies that support environmental protection are also crucial in addressing the crisis. Despite \r\ngrowing awareness and efforts to combat global warming, challenges remain, particularly in \r\nbalancing economic development with environmental sustainability. Many developing countries rely \r\non fossil fuels for economic growth and lack the resources to transition to cleaner energy sources. \r\nFinancial and technological support from developed nations is essential to help them implement \r\nsustainable solutions and reduce emissions without compromising economic progress. Climate \r\njustice is another important aspect of the global warming debate, as the effects of climate change \r\ndisproportionately impact marginalized and low-income communities, who contribute the least to \r\ngreenhouse gas emissions but suffer the most from its consequences. Addressing global warming \r\nrequires a collaborative effort involving governments, businesses, scientists, and individuals to \r\nimplement effective policies, invest in sustainable technologies, and promote environmental \r\nstewardship. Failure to take decisive action could lead to catastrophic consequences, including more \r\nfrequent natural disasters, loss of biodiversity, economic instability, and social unrest. As the effects \r\nof global warming become increasingly evident, it is crucial to act with urgency and commitment to \r\nsafeguard the planet for future generations. While the challenge is immense, it is not \r\ninsurmountable\u2014through collective action, innovation, and sustainable practices, we can work \r\ntowards a more resilient and habitable world. ",
+    "analysis": {
+        "keywords": [
+            "reduce emissions without compromising economic progress",
+            "take decisive action could lead",
+            "significantly accelerated global warming since",
+            "carbon economy requires significant investment",
+            "climate change disproportionately impact marginalized",
+            "renewable energy sources like solar",
+            "global warming become increasingly evident",
+            "scientific consensus strongly supports",
+            "borne diseases like malaria",
+            "limit global temperature rise"
+        ],
+        "entities": [
+            [
+                "Earth",
+                "LOC"
+            ],
+            [
+                "Earth",
+                "LOC"
+            ],
+            [
+                "the Industrial Revolution",
+                "EVENT"
+            ],
+            [
+                "One",
+                "CARDINAL"
+            ],
+            [
+                "Arctic",
+                "LOC"
+            ],
+            [
+                "Antarctic",
+                "LOC"
+            ],
+            [
+                "Andes",
+                "LOC"
+            ],
+            [
+                "Alps",
+                "LOC"
+            ],
+            [
+                "millions",
+                "CARDINAL"
+            ],
+            [
+                "millions",
+                "CARDINAL"
+            ],
+            [
+                "the Paris Agreement",
+                "EVENT"
+            ],
+            [
+                "1.5",
+                "CARDINAL"
+            ],
+            [
+                "daily",
+                "DATE"
+            ]
+        ],
+        "sentiment": 0.09058441558441557,
+        "topic": "Health",
+        "readability": 11.14
+    },
+    "flashcards": [
+        {
+            "question": "Global warming is one of the most pressing _____ of our time, with far-reaching consequences for the environment, biodiversity, and human civilization .",
+            "answer": "issues"
+        },
+        {
+            "question": "Where is Earth?",
+            "answer": "It refers to the long-term increase in Earth's average surface temperature due to human activities ."
+        },
+        {
+            "question": "Where is Arctic?",
+            "answer": "Global warming is the loss of Arctic and Antarctic ice sheets, which contribute to rising sea levels, threatening coastal cities and island nations ."
+        },
+        {
+            "question": "The destruction of coral reefs, often referred to as the \"rainforests of the sea,\" _____ to biodiversity loss and disruption of marine ecosystems .",
+            "answer": "leads"
+        },
+        {
+            "question": "Global warming also has severe consequences for human health, as rising _____ increase the spread of vector-borne diseases like malaria and dengue fever .",
+            "answer": "temperatures"
+        },
+        {
+            "question": "Where is Andes?",
+            "answer": "Regions that depend on glacial meltwater for their freshwater supply, such as the Himalayas, and Andes, are experiencing reduced water availability ."
+        },
+        {
+            "question": "Crop yields are declining due to _____ weather, reduced rainfall, and soil degradation .",
+            "answer": "unpredictable"
+        },
+        {
+            "question": "Farmers face challenges adapting to changing _____ conditions, leading to displacement and loss of livelihoods .",
+            "answer": "climatic"
+        },
+        {
+            "question": "The burden of climate-related disasters is mounting, with governments and insurance companies _____ to cover the costs of damages and recovery .",
+            "answer": "struggling"
+        },
+        {
+            "question": "Renewable energy sources are key to mitigating global warming, as they reduce _____ on fossil fuels and decrease carbon emissions .",
+            "answer": "dependence"
+        }
+    ],
+    "storyboard": []
+}

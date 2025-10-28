@@ -1,0 +1,51 @@
+<svg width="900" height="600" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .title { font: bold 32px sans-serif; fill: #2c3e50; }
+    .subtitle { font: 20px sans-serif; fill: #34495e; }
+    .tech { font: 18px sans-serif; fill: #2980b9; }
+    .box { fill: #ecf0f1; stroke: #2980b9; stroke-width: 2; rx: 12; }
+    .group-label { font: bold 20px sans-serif; fill: #16a085; }
+    .connector { stroke: #7f8c8d; stroke-width: 2; }
+  </style>
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  <text x="50%" y="60" text-anchor="middle" class="title">Technologies Used</text>
+  <g>
+    <rect x="60" y="110" width="220" height="340" class="box"/>
+    <text x="170" y="140" text-anchor="middle" class="group-label">NLP Libraries</text>
+    <text x="80" y="180" class="tech">nltk</text>
+    <text x="80" y="210" class="tech">spacy</text>
+    <text x="80" y="240" class="tech">textblob</text>
+    <text x="80" y="270" class="tech">rake-nltk</text>
+    <text x="80" y="300" class="tech">langdetect</text>
+    <text x="80" y="330" class="tech">deep-translator</text>
+    <text x="80" y="360" class="tech">textstat</text>
+  </g>
+  <g>
+    <rect x="340" y="110" width="220" height="340" class="box"/>
+    <text x="450" y="140" text-anchor="middle" class="group-label">Machine Learning & AI</text>
+    <text x="360" y="180" class="tech">transformers</text>
+    <text x="360" y="210" class="tech">torch</text>
+    <text x="360" y="240" class="tech">openai</text>
+    <text x="360" y="270" class="tech">whisper</text>
+    <text x="360" y="300" class="tech">sklearn</text>
+    <text x="360" y="330" class="tech">VisionEncoderDecoderModel</text>
+    <text x="360" y="360" class="tech">ViTImageProcessor</text>
+  </g>
+  <g>
+    <rect x="620" y="110" width="220" height="340" class="box"/>
+    <text x="730" y="140" text-anchor="middle" class="group-label">File & Media Processing</text>
+    <text x="640" y="180" class="tech">PyPDF2</text>
+    <text x="640" y="210" class="tech">pytesseract</text>
+    <text x="640" y="240" class="tech">PIL (Pillow)</text>
+    <text x="640" y="270" class="tech">easyocr</text>
+    <text x="640" y="300" class="tech">speech_recognition</text>
+    <text x="640" y="330" class="tech">fpdf</text>
+    <text x="640" y="360" class="tech">docx</text>
+    <text x="640" y="390" class="tech">pydub</text>
+    <text x="640" y="420" class="tech">librosa</text>
+    <text x="640" y="450" class="tech">cv2 (OpenCV)</text>
+  </g>
+  <line x1="280" y1="280" x2="340" y2="280" class="connector"/>
+  <line x1="560" y1="280" x2="620" y2="280" class="connector"/>
+  <text x="50%" y="520" text-anchor="middle" class="subtitle">This infographic summarizes the main technologies powering the text_summariser.py script.</text>
+</svg>

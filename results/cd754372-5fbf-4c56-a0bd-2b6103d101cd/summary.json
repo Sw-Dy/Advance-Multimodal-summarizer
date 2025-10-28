@@ -1,0 +1,27 @@
+{
+    "summary": "Global warming is a critical global issue caused mainly by human activities like burning fossil fuels. It also leads to ocean acidification , harming marine life coral reefs. It contributes to food water scarcity by affecting agriculture glacial water sources. Health is at risk due to heatwaves spread of vector-borne diseases. Economically, global warming impacts agriculture, insurance and infrastructure. Efforts like Paris Agreement aim to limit temperature rise emission reductions a shift to renewable energy.",
+    "original_text": "Global warming is a critical global issue caused mainly by human activities like burning fossil fuels, deforestation, and industrial emissions, which release greenhouse gases that trap heat in the atmosphere. This results in rising global temperatures, melting polar ice, rising sea levels, and extreme weather events such as hurricanes, droughts, and wildfires. It also leads to ocean acidification, harming marine life and coral reefs, and contributes to food and water scarcity by affecting agriculture and glacial water sources. Human health is at risk due to heatwaves and the spread of vector-borne diseases. Economically, global warming impacts agriculture, insurance, and infrastructure. Efforts like the Paris Agreement aim to limit temperature rise through emission reductions and a shift to renewable energy. While technological advances and lifestyle changes can help mitigate its effects, developing nations need support to transition sustainably. Addressing global warming requires urgent, collective global action to ensure a livable future.",
+    "analysis": {
+        "keywords": [
+            "human activities like burning fossil fuels",
+            "critical global issue caused mainly",
+            "addressing global warming requires urgent",
+            "developing nations need support",
+            "global warming impacts agriculture",
+            "rising global temperatures",
+            "collective global action",
+            "rising sea levels",
+            "release greenhouse gases",
+            "paris agreement aim"
+        ],
+        "entities": [
+            [
+                "the Paris Agreement",
+                "EVENT"
+            ]
+        ],
+        "sentiment": -0.015555555555555553,
+        "topic": "Technology",
+        "readability": 27.01
+    }
+}

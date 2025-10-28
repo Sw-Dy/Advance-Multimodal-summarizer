@@ -1,0 +1,12 @@
+digraph G {
+    // Graph settings
+    graph [rankdir=TB, fontname="Arial"];
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, fillcolor="#E0E0E0"];
+    
+    // Simple nodes
+    A [label="Node A"];
+    B [label="Node B"];
+    
+    // Simple edge
+    A -> B;
+}

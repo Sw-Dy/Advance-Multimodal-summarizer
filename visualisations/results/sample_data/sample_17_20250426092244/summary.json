@@ -1,0 +1,17 @@
+{
+  "model": "pegasus",
+  "input_type": "text",
+  "input_length": 3264,
+  "metrics": {
+    "rouge1": 0.7805377936226168,
+    "rouge2": 0.4607385969845605,
+    "rougeL": 0.7089369201911537,
+    "bert_score": 0.6037137957812444,
+    "meteor": 0.4340841165522735,
+    "perplexity": 15.144825966213162,
+    "cosine_similarity": 0.7198547674305976,
+    "compression_ratio": 61.76208269961714,
+    "processing_time": 20.950563242818316
+  },
+  "timestamp": "2025-04-26T09:22:44.457183"
+}

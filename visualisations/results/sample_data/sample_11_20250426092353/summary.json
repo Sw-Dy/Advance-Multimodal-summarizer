@@ -1,0 +1,17 @@
+{
+  "model": "pegasus",
+  "input_type": "audio",
+  "input_length": 2185,
+  "metrics": {
+    "rouge1": 0.5655613984323946,
+    "rouge2": 0.23780397663638791,
+    "rougeL": 0.34916814402011476,
+    "bert_score": 0.757425770877489,
+    "meteor": 0.45688112051724206,
+    "perplexity": 15.652359000616002,
+    "cosine_similarity": 0.9111956283513412,
+    "compression_ratio": 83.17202542500732,
+    "processing_time": 23.878561637395062
+  },
+  "timestamp": "2025-04-26T09:23:53.377464"
+}
